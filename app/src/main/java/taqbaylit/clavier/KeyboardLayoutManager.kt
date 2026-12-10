@@ -97,6 +97,9 @@ class KeyboardLayoutManager(private val context: Context) {
 
     /** Posée par le service avant chaque construction du clavier. */
     var disposition: Disposition = Disposition.KABYLE
+
+    /** Graphie b ou v : utilisée par UIAE pour placer v ou b en accès direct. */
+    var graphie: GraphieBV.Mode = GraphieBV.Mode.V
     
     // Handler pour l'appui long personnalisé de la barre d'espace
     private val spaceLongPressHandler = Handler(Looper.getMainLooper())
@@ -249,10 +252,10 @@ class KeyboardLayoutManager(private val context: Context) {
      * Crée le layout alphabétique (AZERTY créole)
      */
     private fun createAlphabeticLayout(mainLayout: LinearLayout) {
-        if (!disposition.estKabyle) {
+        if (disposition != Disposition.KABYLE) {
             // Une rangée de lettres plus courte, comme le a-l du QWERTY, garde la largeur de touche
             // d'une rangée de dix et se centre.
-            for (rangee in disposition.rangees) {
+            for (rangee in disposition.rangeesPour(graphie)) {
                 val lettres = "⇧" !in rangee && " " !in rangee
                 mainLayout.addView(createKeyboardRow(rangee, if (lettres) 10f else 0f))
             }
@@ -1016,7 +1019,7 @@ class KeyboardLayoutManager(private val context: Context) {
             "ABC" -> "ABC"
             // Touches kabyles dediees : la majuscule s'applique, mais pas le
             // lowercase() du cas general, qui n'aurait rien a faire sur elles.
-            "ḍ", "ḥ", "ɣ", "ɛ" -> if (isCapitalMode) key.uppercase() else key
+            "ḍ", "ḥ", "ṭ", "ɣ", "ɛ" -> if (isCapitalMode) key.uppercase() else key
             else -> if (isCapitalMode) key.uppercase() else key.lowercase()
         }
     }

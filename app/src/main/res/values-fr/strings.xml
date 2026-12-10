@@ -61,6 +61,7 @@
     <string name="outils_fermer">Fermer les outils</string>
     <string name="outils_titre">Outils</string>
     <string name="outils_detail">La fleche a gauche de la barre de suggestions ouvre les outils : Asegzawal (aussi par un appui long sur une suggestion), recherche du francais vers le kabyle, relecture, ecrire comme on parle, mot du jour, theme, reglages.</string>
+    <string name="outil_tacfawit">Tacfawit</string>
     <string name="outil_asegzawal">Asegzawal</string>
     <string name="outil_recherche">fr → kab</string>
     <string name="outil_relire">Relire</string>
@@ -133,4 +134,12 @@
     <string name="graphie_b">Écrire avec b</string>
     <string name="graphie_v">Écrire avec v</string>
     <string name="graphie_detail">Certains écrivent abrid, d\'autres avrid. Choisissez la vôtre : les six propositions la suivent.</string>
+
+    <string name="tacfawit_titre">Tacfawit · Presse-papiers</string>
+    <string name="tacfawit_vide">Aucun texte copié pour l\'instant.</string>
+    <string name="tacfawit_vider">Vider</string>
+    <string name="tacfawit_vider_tout">Vider l\'historique Tacfawit</string>
+    <string name="tacfawit_epingler">Épingler</string>
+    <string name="tacfawit_desepingler">Désépingler</string>
+    <string name="tacfawit_supprimer">Supprimer</string>
 </resources>

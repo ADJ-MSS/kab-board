@@ -37,4 +37,33 @@ class DispositionTest {
                 assertTrue("$indispensable manque en ${d.name}", indispensable in touches)
         }
     }
+
+    @Test
+    fun `UIAE est une disposition kabyle optionnelle optimisee`() {
+        assertTrue(Disposition.UIAE.estKabyle)
+        assertTrue(Disposition.KABYLE.estKabyle)
+        val rV = Disposition.UIAE.rangeesPour(GraphieBV.Mode.V)
+        val rB = Disposition.UIAE.rangeesPour(GraphieBV.Mode.B)
+
+        // Voyelles à gauche + bloc pharyngal en col. 5 + consonnes cardinales à droite
+        assertEquals("uiaeɛdtnrl", rV[1].joinToString(""))
+        assertEquals("uiaeɛdtnrl", rB[1].joinToString(""))
+
+        // Alignements verticaux OCP : h/ɛ/ḥ (col 5), d/ḍ (col 6), t/ṭ (col 7)
+        assertEquals("h", rV[0][4])
+        assertEquals("ɛ", rV[1][4])
+        assertEquals("ḥ", rV[2][4])
+        assertEquals("d", rV[1][5])
+        assertEquals("ḍ", rV[2][5])
+        assertEquals("t", rV[1][6])
+        assertEquals("ṭ", rV[2][6])
+
+        // Adaptation dynamique à la graphie b / v (côté droit, col 8 R3)
+        assertEquals("v", rV[2][7])
+        assertEquals("b", rB[2][7])
+
+        // Barre inférieure dégagée (sans doublon ḍ/ḥ) avec micro et espace
+        val barre = rV[3].toList()
+        assertEquals(listOf("123", ",", "-", " ", ".", "MICRO", "⏎"), barre)
+    }
 }

@@ -412,6 +412,10 @@ class Noyau:
         self._infobulle()
         self._reproposer()
 
+    def changer_disposition(self, valeur):
+        self.reglages = R.changer(disposition="uiae" if valeur == "uiae" else "azerty")
+        self.clavier.marquer_disposition(self.reglages["disposition"])
+
     def basculer_translit(self) -> bool:
         actif = not self.reglages["translitteration"]
         self.reglages = R.changer(translitteration=actif)
@@ -440,6 +444,8 @@ class Noyau:
         self.reglages = R.lire()
         self.frappe.saisie.translitteration = self.reglages["translitteration"]
         self.frappe.chiffres = self.reglages["chiffres"]
+        if avant.get("disposition") != self.reglages.get("disposition"):
+            self.clavier.marquer_disposition(self.reglages["disposition"])
         if avant.get("graphie") != self.reglages["graphie"]:
             self.clavier.marquer_graphie(self.reglages["graphie"])
             self._reproposer()

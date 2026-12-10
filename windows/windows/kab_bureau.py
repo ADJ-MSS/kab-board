@@ -31,7 +31,7 @@ import ecran  # noqa: E402
 import liaison  # noqa: E402
 import processus  # noqa: E402
 import reglages as R  # noqa: E402
-from disposition import FONCTIONS, KABYLES, RANGEES, SYMBOLES, Majuscules, couleur  # noqa: E402
+from disposition import FONCTIONS, KABYLES, SYMBOLES, Majuscules, couleur, rangees  # noqa: E402
 from frappe import (Frappe, Touche, VK_BACK, VK_DELETE, VK_ESCAPE, VK_RETURN,  # noqa: E402
                     VK_TAB)
 
@@ -107,7 +107,10 @@ class Bureau:
     def _dessiner_clavier(self):
         for enfant in self.clavier.winfo_children():
             enfant.destroy()
-        for rangee in (SYMBOLES if self.symboles else RANGEES):
+        grille = (SYMBOLES if self.symboles
+                  else rangees(self.reglages.get("disposition", "azerty"),
+                               self.reglages.get("graphie", "v")))
+        for rangee in grille:
             ligne = tk.Frame(self.clavier)
             ligne.pack(fill="x", pady=1)
             for touche in rangee:
@@ -281,6 +284,8 @@ class Bureau:
 
     def _changer_graphie(self):
         self.reglages = R.changer(graphie=self.v_graphie.get())
+        if self.reglages.get("disposition") == "uiae":
+            self._dessiner_clavier()
         liaison.Client("saisie", 0.5).appeler("reglages")
         texte = self.texte.get("1.0", "end-1c")
         if texte.strip():
