@@ -229,6 +229,7 @@ class ClavierKabyle : InputMethodService(),
     private var syncEnAttente: Runnable? = null
 
     private var disposition = Disposition.KABYLE
+    private var graphieDeLaVue: GraphieBV.Mode? = null
 
     // ===== CYCLE DE VIE =====
 
@@ -241,6 +242,7 @@ class ClavierKabyle : InputMethodService(),
             accentHandler = accents
             setInteractionListener(this@ClavierKabyle)
         }
+        Tacfawit.demarrer(this)
         // Le jeu d'emojis n'est pas charge ici : EmojiPickerView le fait a sa construction et
         // alimente lui-meme AccentHandler en tons de peau.
 
@@ -277,8 +279,12 @@ class ClavierKabyle : InputMethodService(),
         KeyboardTheme.refresh(this)
         paletteDeLaVue = KeyboardTheme.palette()
         disposition = KeyboardPreferences.disposition(this)
+        val graphie = KeyboardPreferences.graphie(this)
+        graphieDeLaVue = graphie
         clavier.disposition = disposition
+        clavier.graphie = graphie
         accents.disposition = disposition
+        accents.graphie = graphie
 
         val racine = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -449,8 +455,13 @@ class ClavierKabyle : InputMethodService(),
         // Meme raison que pour les propositions : un mot de passe ne doit pas laisser d'emoji
         // derriere lui.
         EmojiRecents.setEnregistrementAutorise(!champSensible)
+        Tacfawit.setEnregistrementAutorise(!champSensible)
         // La vue est gardee en cache par InputMethodService.
-        if (paletteDeLaVue !== KeyboardTheme.palette()) setInputView(onCreateInputView())
+        val graphie = KeyboardPreferences.graphie(this)
+        if (paletteDeLaVue !== KeyboardTheme.palette() ||
+            (disposition == Disposition.UIAE && graphieDeLaVue != graphie)) {
+            setInputView(onCreateInputView())
+        }
         // Un nouveau champ repart des lettres, en minuscules.
         if (!restarting) {
             numerique = false; emoji = false; majuscule = false; verrouMaj = false
@@ -512,6 +523,7 @@ class ClavierKabyle : InputMethodService(),
         portee.cancel()
         accents.cleanup()
         clavier.cleanup()
+        Tacfawit.arreter(this)
         // Le moteur n'est pas ferme ici : il est partage avec le correcteur
         // systeme, qui peut travailler alors que le clavier est parti.
         outils.detacher()

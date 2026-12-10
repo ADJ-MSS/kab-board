@@ -13,6 +13,44 @@ RANGEES = [
     [("123",), (",", ";", ":"), ("ḍ",), ("-",), ("␣",), ("ḥ",), (".", "!", "?"), ("⏎",)],
 ]
 
+# Disposition optionnelle UIAE (u i a e ɛ | d t n r l), alignée sur Disposition.UIAE d'Android :
+# voyelles à gauche, bloc pharyngal en col. 5 (h / ɛ / ḥ), consonnes cardinales à droite avec
+# emphatiques alignées (d/ḍ, t/ṭ), touches libres optimisées contre les conflits SFB,
+# barre d'espace dégagée, et touche v/b adaptée à la graphie réglée.
+_UIAE_R2 = [
+    ("u", "o", "û"), ("i", "î", "ï"), ("a", "â", "à"), ("e", "é", "è"), ("ɛ",),
+    ("d",), ("t",), ("n",), ("r", "ṛ"), ("l",),
+]
+_UIAE_R4 = [
+    ("123",), (",", ";", ":"), ("-",), ("␣",), (".", "!", "?"), ("⏎",),
+]
+
+RANGEES_UIAE_B = [
+    [("w",), ("g", "ǧ"), ("x",), ("z", "ẓ"), ("h",),
+     ("s", "ṣ"), ("k",), ("m",), ("y",), ("f", "v")],
+    _UIAE_R2,
+    [("⇧",), ("q",), ("j",), ("c", "č"), ("ḥ",),
+     ("ḍ",), ("ṭ",), ("b", "p"), ("ɣ",), ("⌫",)],
+    _UIAE_R4,
+]
+
+RANGEES_UIAE_V = [
+    [("w",), ("g", "ǧ"), ("x",), ("z", "ẓ"), ("h",),
+     ("s", "ṣ"), ("k",), ("m",), ("y",), ("f",)],
+    _UIAE_R2,
+    [("⇧",), ("q",), ("j",), ("c", "č"), ("ḥ",),
+     ("ḍ",), ("ṭ",), ("v", "b", "p"), ("ɣ",), ("⌫",)],
+    _UIAE_R4,
+]
+
+
+def rangees(disposition: str = "azerty", graphie: str = "v"):
+    """La grille de touches pour la disposition (« azerty » ou « uiae ») et la graphie."""
+    if disposition == "uiae":
+        return RANGEES_UIAE_B if graphie == "b" else RANGEES_UIAE_V
+    return RANGEES
+
+
 SYMBOLES = [
     [("1",), ("2",), ("3",), ("4",), ("5",), ("6",), ("7",), ("8",), ("9",), ("0",)],
     [("@",), ("#",), ("€",), ("%",), ("&",), ("*",), ("(",), (")",), ("/",), ("\\",)],
@@ -21,7 +59,7 @@ SYMBOLES = [
 ]
 
 # Les lettres propres au kabyle, cerclées comme dans le manuel.
-KABYLES = {"ɣ", "ɛ", "ḍ", "ḥ"}
+KABYLES = {"ɣ", "ɛ", "ḍ", "ḥ", "ṭ"}
 
 FONCTIONS = {"123", "ABC", "⇧", "⌫", "⏎", "␣"}
 

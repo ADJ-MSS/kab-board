@@ -56,4 +56,13 @@
     <string name="graphie_titre">Tira s b neɣ s v</string>
     <string name="graphie_b">Aru s b</string>
     <string name="graphie_v">Aru s v</string>
+
+    <string name="outil_tacfawit">Tacfawit</string>
+    <string name="tacfawit_titre">Tacfawit</string>
+    <string name="tacfawit_vide">Tacfawit d tilemt : nɣel aḍris iwakken ad d-iban da.</string>
+    <string name="tacfawit_vider">Sfeḍ</string>
+    <string name="tacfawit_vider_tout">Sfeḍ Tacfawit</string>
+    <string name="tacfawit_epingler">Senteḍ</string>
+    <string name="tacfawit_desepingler">Kkes asenteḍ</string>
+    <string name="tacfawit_supprimer">Kkes</string>
 </resources>

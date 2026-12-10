@@ -37,6 +37,32 @@ RANGEES = [
     [("123",), (",", ";", ":"), ("ḍ",), ("-",), ("␣",), ("ḥ",), (".", "!", "?"), ("⏎",)],
 ]
 
+_UIAE_R2 = [
+    ("u", "o", "û"), ("i", "î", "ï"), ("a", "â", "à"), ("e", "é", "è"), ("ɛ",),
+    ("d",), ("t",), ("n",), ("r", "ṛ"), ("l",),
+]
+_UIAE_R4 = [
+    ("123",), (",", ";", ":"), ("-",), ("␣",), (".", "!", "?"), ("⏎",),
+]
+
+RANGEES_UIAE_B = [
+    [("w",), ("g", "ǧ"), ("x",), ("z", "ẓ"), ("h",),
+     ("s", "ṣ"), ("k",), ("m",), ("y",), ("f", "v")],
+    _UIAE_R2,
+    [("⇧",), ("q",), ("j",), ("c", "č"), ("ḥ",),
+     ("ḍ",), ("ṭ",), ("b", "p"), ("ɣ",), ("⌫",)],
+    _UIAE_R4,
+]
+
+RANGEES_UIAE_V = [
+    [("w",), ("g", "ǧ"), ("x",), ("z", "ẓ"), ("h",),
+     ("s", "ṣ"), ("k",), ("m",), ("y",), ("f",)],
+    _UIAE_R2,
+    [("⇧",), ("q",), ("j",), ("c", "č"), ("ḥ",),
+     ("ḍ",), ("ṭ",), ("v", "b", "p"), ("ɣ",), ("⌫",)],
+    _UIAE_R4,
+]
+
 SYMBOLES = [
     [("1",), ("2",), ("3",), ("4",), ("5",), ("6",), ("7",), ("8",), ("9",), ("0",)],
     [("@",), ("#",), ("€",), ("%",), ("&",), ("*",), ("(",), (")",), ("/",), ("\\",)],
@@ -44,7 +70,7 @@ SYMBOLES = [
     [("ABC",), (",",), ("_",), ("-",), ("␣",), ("«",), ("»",), ("⏎",)],
 ]
 
-KABYLES = {"ɣ", "ɛ", "ḍ", "ḥ"}
+KABYLES = {"ɣ", "ɛ", "ḍ", "ḥ", "ṭ"}
 
 CSS = b"""
 .touche { font-size: 16px; padding: 6px 2px; }
@@ -87,6 +113,8 @@ class Clavier(Gtk.Window):
     def __init__(self):
         super().__init__(title="Kab-board")
         self.symboles = False
+        self.disposition = "azerty"
+        self.graphie = "v"
         self.majuscule = False
         self.verrou = False
         self.enregistrement = None      # le processus arecord, quand il tourne
@@ -166,10 +194,15 @@ class Clavier(Gtk.Window):
         self.etat.get_style_context().add_class("tete")
         poignee.add(self.etat)
         ligne.pack_start(poignee, True, True, 0)
+        for libelle, valeur in (("AZERTY", "azerty"), ("UIAE", "uiae")):
+            b = bouton_sans_focus(label=libelle)
+            b.get_style_context().add_class("fonction")
+            b.connect("clicked", lambda _b, d=valeur: self._changer_disposition(d))
+            ligne.pack_start(b, False, False, 0)
         for libelle, valeur in (("b", "b"), ("v", "v")):
             b = bouton_sans_focus(label=f"Graphie {libelle}")
             b.get_style_context().add_class("fonction")
-            b.connect("clicked", lambda _b, v=valeur: parler(f"GRAPHIE {v}"))
+            b.connect("clicked", lambda _b, v=valeur: self._changer_graphie(v))
             ligne.pack_start(b, False, False, 0)
         fermer = bouton_sans_focus(label="✕")
         fermer.get_style_context().add_class("fonction")
@@ -415,10 +448,28 @@ class Clavier(Gtk.Window):
 
     # Touches
 
+    def _changer_disposition(self, valeur):
+        if valeur == self.disposition:
+            return
+        self.disposition = valeur
+        self._dessiner()
+
+    def _changer_graphie(self, valeur):
+        self.graphie = valeur
+        parler(f"GRAPHIE {valeur}")
+        if self.disposition == "uiae":
+            self._dessiner()
+
     def _dessiner(self):
         for enfant in self.touches.get_children():
             self.touches.remove(enfant)
-        for rangee in (SYMBOLES if self.symboles else RANGEES):
+        if self.symboles:
+            grille = SYMBOLES
+        elif self.disposition == "uiae":
+            grille = RANGEES_UIAE_B if self.graphie == "b" else RANGEES_UIAE_V
+        else:
+            grille = RANGEES
+        for rangee in grille:
             ligne = Gtk.Box(spacing=4, homogeneous=False)
             for touche in rangee:
                 ligne.pack_start(self._touche(touche), True, True, 0)
@@ -520,6 +571,10 @@ class Clavier(Gtk.Window):
             return True
         champs = reponse.split("\t")
         mot, mode = champs[0], champs[1]
+        if mode in ("b", "v") and mode != self.graphie:
+            self.graphie = mode
+            if self.disposition == "uiae":
+                self._dessiner()
         nature = champs[2] if len(champs) > 2 else "prop"
         propositions = champs[3:]
         self.etat.set_text(f"« {mot} »" if mot else f"Graphie {mode}")
