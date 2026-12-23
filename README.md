@@ -14,7 +14,9 @@ Clavier pour écrire le kabyle, sur Android, sur Linux et sur Windows, extension
 - **La barre complète le mot**, de 1 à 3 lettres tapées : les mots qui commencent ainsi, choisis d'après la phrase. Dès la 4e lettre, elle corrige comme avant. Mesuré sur 400 phrases : 24 % de frappes en moins, sans rien perdre en correction.
 - **« tamurt iw » devient « tamurt-iw » en une fois.** La correction qui rattache un possessif au mot d'avant remplace désormais les deux mots, dans la barre comme dans Relire.
 - La graphie **v** est le réglage de départ, sur Android comme sur Linux ; un choix déjà fait est respecté.
-- **Français ou anglais sans changer de clavier.** Un appui long sur la barre d'espace propose Taqbaylit, Français (AZERTY) ou English (QWERTY). En AZERTY et en QWERTY, les appuis longs donnent les accents du français et le correcteur kabyle se tait.
+- **Français ou anglais sans changer de clavier.** Un appui long sur la barre d'espace propose Taqbaylit (AZERTY ou UIAE), Français (AZERTY) ou English (QWERTY). UIAE est une disposition pensée pour le kabyle, proposée par [tron90x](https://github.com/tron90x).
+- **Copier-coller.** Tacfawit, dans les outils : tout sélectionner, copier, couper, coller, et les dernières copies, gardées en mémoire une heure au plus.
+- **Accents.** En AZERTY et en QWERTY, les appuis longs donnent les accents du français et le correcteur kabyle se tait.
 - **Plus rapide.** Sur un téléphone d'entrée de gamme, le moteur est prêt en 2 s au lieu de 12, une correction arrive en moins d'une seconde au lieu de 3, et les propositions s'affichent pendant qu'on tape au lieu d'attendre une pause.
 - **Démarrage automatique.** Sur les téléphones TCL et Xiaomi, une étape de la mise en place ouvre l'écran qui autorise kab-board à démarrer : sans elle, le clavier choisi depuis un autre ne s'affichait pas.
 - **Kab-board pour Windows**, première version publique : le clavier kabyle écrit dans toutes les applications, avec la barre des six propositions sous le mot, la complétion, la graphie b ou v, le clavier à l'écran et la dictée. Un installeur qui emporte tout, sans droits d'administrateur.

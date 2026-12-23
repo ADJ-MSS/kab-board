@@ -60,7 +60,7 @@
     <string name="outils_ouvrir">Ouvrir les outils</string>
     <string name="outils_fermer">Fermer les outils</string>
     <string name="outils_titre">Outils</string>
-    <string name="outils_detail">La fleche a gauche de la barre de suggestions ouvre les outils : Asegzawal (aussi par un appui long sur une suggestion), recherche du francais vers le kabyle, relecture, ecrire comme on parle, mot du jour, theme, reglages.</string>
+    <string name="outils_detail">La fleche a gauche de la barre de suggestions ouvre les outils : Asegzawal (aussi par un appui long sur une suggestion), copier-coller, recherche du francais vers le kabyle, relecture, ecrire comme on parle, mot du jour, theme, reglages.</string>
     <string name="outil_tacfawit">Tacfawit</string>
     <string name="outil_asegzawal">Asegzawal</string>
     <string name="outil_recherche">fr → kab</string>
