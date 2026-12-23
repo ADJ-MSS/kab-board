@@ -137,11 +137,13 @@
     <string name="graphie_v">Write with v</string>
     <string name="graphie_detail">Some words are written abrid, others avrid. Pick the one you write, and every suggestion follows.</string>
 
-    <string name="tacfawit_titre">Tacfawit · Clipboard</string>
+    <string name="tacfawit_titre">Tacfawit · Copy and paste</string>
     <string name="tacfawit_vide">Nothing copied yet.</string>
-    <string name="tacfawit_vider">Clear unpinned</string>
-    <string name="tacfawit_vider_tout">Clear clipboard history (Tacfawit)</string>
-    <string name="tacfawit_epingler">Pin</string>
-    <string name="tacfawit_desepingler">Unpin</string>
+    <string name="tacfawit_vider">Clear all</string>
     <string name="tacfawit_supprimer">Remove</string>
+    <string name="tacfawit_tout">Select all</string>
+    <string name="tacfawit_copier">Copy</string>
+    <string name="tacfawit_couper">Cut</string>
+    <string name="tacfawit_coller">Paste</string>
+    <string name="tacfawit_sans_selection">Select some text first.</string>
 </resources>

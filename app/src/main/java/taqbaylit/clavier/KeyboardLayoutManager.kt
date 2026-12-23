@@ -996,6 +996,7 @@ class KeyboardLayoutManager(private val context: Context) {
     /** Le libellé de l'espace que le thème demande, s'il se dessine. */
     private fun libelleEspace(): String {
         if (!disposition.estKabyle) return disposition.nom
+        if (disposition == Disposition.UIAE) return "${disposition.nom} · ${disposition.detail}"
         val demande = KeyboardTheme.palette().libelleEspace
         if (demande == KeyboardTheme.LIBELLE_LANGUE) return demande
         libelleVerifie?.let { (d, retenu) -> if (d == demande) return retenu }

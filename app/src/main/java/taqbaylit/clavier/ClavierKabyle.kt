@@ -243,6 +243,7 @@ class ClavierKabyle : InputMethodService(),
             setInteractionListener(this@ClavierKabyle)
         }
         Tacfawit.demarrer(this)
+        Tacfawit.surChangement = { outils.copiesChangees() }
         // Le jeu d'emojis n'est pas charge ici : EmojiPickerView le fait a sa construction et
         // alimente lui-meme AccentHandler en tons de peau.
 
@@ -445,6 +446,7 @@ class ClavierKabyle : InputMethodService(),
     override fun onStartInput(info: EditorInfo?, restarting: Boolean) {
         super.onStartInput(info, restarting)
         champSensible = estSensible(info)
+        Tacfawit.setEnregistrementAutorise(!champSensible)
     }
 
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
@@ -455,7 +457,6 @@ class ClavierKabyle : InputMethodService(),
         // Meme raison que pour les propositions : un mot de passe ne doit pas laisser d'emoji
         // derriere lui.
         EmojiRecents.setEnregistrementAutorise(!champSensible)
-        Tacfawit.setEnregistrementAutorise(!champSensible)
         // La vue est gardee en cache par InputMethodService.
         val graphie = KeyboardPreferences.graphie(this)
         if (paletteDeLaVue !== KeyboardTheme.palette() ||

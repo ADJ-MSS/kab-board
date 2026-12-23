@@ -60,9 +60,11 @@
     <string name="outil_tacfawit">Tacfawit</string>
     <string name="tacfawit_titre">Tacfawit</string>
     <string name="tacfawit_vide">Tacfawit d tilemt : nɣel aḍris iwakken ad d-iban da.</string>
-    <string name="tacfawit_vider">Sfeḍ</string>
-    <string name="tacfawit_vider_tout">Sfeḍ Tacfawit</string>
-    <string name="tacfawit_epingler">Senteḍ</string>
-    <string name="tacfawit_desepingler">Kkes asenteḍ</string>
+    <string name="tacfawit_vider">Sfeḍ akk</string>
     <string name="tacfawit_supprimer">Kkes</string>
+    <string name="tacfawit_tout">Fren akk</string>
+    <string name="tacfawit_copier">Nɣel</string>
+    <string name="tacfawit_couper">Gzem</string>
+    <string name="tacfawit_coller">Senteḍ</string>
+    <string name="tacfawit_sans_selection">Fren qbel aḍris.</string>
 </resources>

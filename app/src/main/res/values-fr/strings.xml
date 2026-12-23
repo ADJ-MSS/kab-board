@@ -135,11 +135,13 @@
     <string name="graphie_v">Écrire avec v</string>
     <string name="graphie_detail">Certains écrivent abrid, d\'autres avrid. Choisissez la vôtre : les six propositions la suivent.</string>
 
-    <string name="tacfawit_titre">Tacfawit · Presse-papiers</string>
+    <string name="tacfawit_titre">Tacfawit · Copier-coller</string>
     <string name="tacfawit_vide">Aucun texte copié pour l\'instant.</string>
-    <string name="tacfawit_vider">Vider</string>
-    <string name="tacfawit_vider_tout">Vider l\'historique Tacfawit</string>
-    <string name="tacfawit_epingler">Épingler</string>
-    <string name="tacfawit_desepingler">Désépingler</string>
+    <string name="tacfawit_vider">Tout vider</string>
     <string name="tacfawit_supprimer">Supprimer</string>
+    <string name="tacfawit_tout">Tout sélectionner</string>
+    <string name="tacfawit_copier">Copier</string>
+    <string name="tacfawit_couper">Couper</string>
+    <string name="tacfawit_coller">Coller</string>
+    <string name="tacfawit_sans_selection">Sélectionnez d\'abord un texte.</string>
 </resources>
