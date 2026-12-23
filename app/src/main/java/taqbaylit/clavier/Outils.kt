@@ -56,7 +56,7 @@ class Outils(private val hote: Hote) {
     /** À qui appartient la barre. */
     enum class Mode { PROPOSITIONS, OUTILS, RECHERCHE }
 
-    private enum class Panneau { AUCUN, RESULTATS, FICHE, RELIRE, MOT_DU_JOUR, THEME }
+    private enum class Panneau { AUCUN, RESULTATS, FICHE, RELIRE, MOT_DU_JOUR, THEME, TACFAWIT }
 
     /** Un mot signalé par la relecture. */
     private class Signal(var debut: Int, val mot: String, val propositions: List<String>, val faute: Boolean)
@@ -264,6 +264,7 @@ class Outils(private val hote: Hote) {
         val r = rangee ?: return
         r.removeAllViews()
         r.showDividers = LinearLayout.SHOW_DIVIDER_NONE
+        r.addView(puceDeBarre(chaine(R.string.outil_tacfawit), R.drawable.ic_tacfawit) { ouvrirTacfawit() })
         r.addView(puceDeBarre(chaine(R.string.outil_asegzawal), R.drawable.ic_dictionnaire) { ficheDuMotCourant() })
         r.addView(puceDeBarre(chaine(R.string.outil_recherche), R.drawable.ic_traduire) { ouvrirRecherche() })
         r.addView(puceDeBarre(chaine(R.string.outil_relire), R.drawable.ic_relire) { relire(null) })
@@ -837,5 +838,90 @@ class Outils(private val hote: Hote) {
         }))
         colonne.addView(ligneTexte(chaine(R.string.theme_traits_detail), tailleSp = 13f, attenuee = true))
         ouvrirPanneau(Panneau.THEME, chaine(R.string.theme_titre), colonne)
+    }
+
+    // ===== TACFAWIT (PRESSE-PAPIERS) =====
+
+    private fun ouvrirTacfawit() {
+        Tacfawit.synchroniser(ctx)
+        val colonne = colonne()
+        val entrees = Tacfawit.lire(ctx)
+        if (entrees.isEmpty()) {
+            colonne.addView(ligneTexte(chaine(R.string.tacfawit_vide), attenuee = true))
+        } else {
+            for (entree in entrees) {
+                colonne.addView(ligneTacfawit(entree))
+            }
+            if (entrees.any { !it.epinglee }) {
+                colonne.addView(puceDeColonne(chaine(R.string.tacfawit_vider), action = {
+                    Tacfawit.viderNonEpinglees(ctx)
+                    ouvrirTacfawit()
+                }))
+            }
+        }
+        ouvrirPanneau(Panneau.TACFAWIT, chaine(R.string.tacfawit_titre), colonne)
+    }
+
+    private fun ligneTacfawit(entree: Tacfawit.Entree): View {
+        val p = KeyboardTheme.palette()
+        val ligne = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(10), dp(6), dp(4), dp(6))
+            background = fondAppui(p.toucheFonction.haut, dp(10).toFloat())
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = dp(6) }
+        }
+        val apercu = TextView(ctx).apply {
+            text = entree.texte.replace('\n', ' ')
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            setTextColor(p.encreFonction)
+            maxLines = 2
+            ellipsize = TextUtils.TruncateAt.END
+            isSoundEffectsEnabled = false
+            setOnClickListener { v ->
+                KeyFeedback.onKeyPress(v)
+                hote.connexion?.commitText(entree.texte, 1)
+                fermer()
+            }
+        }
+        ligne.addView(apercu, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+
+        val epingle = TextView(ctx).apply {
+            text = if (entree.epinglee) "📌" else "☆"
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+            setTextColor(p.encreFonction)
+            gravity = Gravity.CENTER
+            contentDescription = chaine(
+                if (entree.epinglee) R.string.tacfawit_desepingler else R.string.tacfawit_epingler
+            )
+            background = fondAppui(Color.TRANSPARENT, dp(16).toFloat())
+            isSoundEffectsEnabled = false
+            setOnClickListener { v ->
+                KeyFeedback.onKeyPress(v)
+                Tacfawit.basculerEpingle(ctx, entree.texte)
+                ouvrirTacfawit()
+            }
+        }
+        ligne.addView(epingle, LinearLayout.LayoutParams(dp(36), dp(36)))
+
+        val supprimer = TextView(ctx).apply {
+            text = "✕"
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            setTextColor(p.encreEtiquette)
+            gravity = Gravity.CENTER
+            contentDescription = chaine(R.string.tacfawit_supprimer)
+            background = fondAppui(Color.TRANSPARENT, dp(16).toFloat())
+            isSoundEffectsEnabled = false
+            setOnClickListener { v ->
+                KeyFeedback.onKeyPress(v)
+                Tacfawit.supprimer(ctx, entree.texte)
+                ouvrirTacfawit()
+            }
+        }
+        ligne.addView(supprimer, LinearLayout.LayoutParams(dp(34), dp(36)))
+        return ligne
     }
 }

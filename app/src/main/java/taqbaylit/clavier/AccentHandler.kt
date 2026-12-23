@@ -31,6 +31,9 @@ class AccentHandler(private val context: Context) {
     var isCapitalMode: Boolean = false
 
     var disposition: Disposition = Disposition.KABYLE
+
+    /** Graphie b ou v : adapte les variantes b/v/p en disposition UIAE. */
+    var graphie: GraphieBV.Mode = GraphieBV.Mode.V
     
     // La table qui suit est kabyle et n'a rien gardé de la leur.
     private val accentMap = mapOf(
@@ -55,6 +58,31 @@ class AccentHandler(private val context: Context) {
         "." to listOf("!", "?", "…")
     )
 
+    // UIAE : ḍ, ṭ et ḥ sont déjà en accès direct sous d, t et h/ɛ ; on garde des variantes sobres
+    // compatibles avec le moteur (sans couche pan-amazighe non reconnue par Normalisation).
+    private val accentMapUiaeBase = mapOf(
+        "z" to listOf("ẓ"),
+        "s" to listOf("ṣ"),
+        "g" to listOf("ǧ"),
+        "c" to listOf("č"),
+        "r" to listOf("ṛ"),
+        "u" to listOf("o", "û", "ù"),
+        "a" to listOf("â", "à"),
+        "e" to listOf("é", "è", "ê"),
+        "i" to listOf("î", "ï"),
+        "," to listOf(";", ":", "'"),
+        "." to listOf("!", "?", "…")
+    )
+
+    private val accentMapUiaeB = accentMapUiaeBase + mapOf(
+        "b" to listOf("p"),
+        "f" to listOf("v")
+    )
+
+    private val accentMapUiaeV = accentMapUiaeBase + mapOf(
+        "v" to listOf("b", "p")
+    )
+
     // AZERTY et QWERTY : les accents du français, sans aucune lettre kabyle.
     private val accentsLatins = mapOf(
         "e" to listOf("é", "è", "ê", "ë"),
@@ -70,7 +98,12 @@ class AccentHandler(private val context: Context) {
     )
 
     private val table: Map<String, List<String>>
-        get() = if (disposition.estKabyle) accentMap else accentsLatins
+        get() = when (disposition) {
+            Disposition.KABYLE -> accentMap
+            Disposition.UIAE ->
+                if (graphie == GraphieBV.Mode.V) accentMapUiaeV else accentMapUiaeB
+            Disposition.AZERTY, Disposition.QWERTY -> accentsLatins
+        }
 
     // Ordre d'affichage des aperçus en coin, quand il doit différer de l'ordre du popup d'appui
     // long (v8.7.0).

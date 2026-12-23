@@ -49,6 +49,7 @@ def _graphie_pour_word(graphie: str) -> None:
 
 DEFAUTS = {
     "graphie": "v",              # « v » ou « b »
+    "disposition": "azerty",     # « azerty » (par défaut) ou « uiae »
     "translitteration": True,    # gh → ɣ, dh → ḍ, kh → x, aa → ɛ, ou → u
     "barre": True,               # la barre des propositions près du curseur
     "clavier_ecran": False,      # le clavier à l'écran, à l'allumage
@@ -65,6 +66,7 @@ def lire() -> dict:
     except Exception:
         pass
     reglages["graphie"] = graphie_de_word() or ("b" if reglages.get("graphie") == "b" else "v")
+    reglages["disposition"] = "uiae" if reglages.get("disposition") == "uiae" else "azerty"
     return reglages
 
 

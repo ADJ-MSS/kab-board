@@ -63,6 +63,7 @@
     <string name="outils_fermer">Close tools</string>
     <string name="outils_titre">Tools</string>
     <string name="outils_detail">The arrow at the left of the suggestion bar opens the tools: Asegzawal (also a long press on a suggestion), French → Kabyle search, proofreading, write as you speak, word of the day, theme, settings.</string>
+    <string name="outil_tacfawit">Tacfawit</string>
     <string name="outil_asegzawal">Asegzawal</string>
     <string name="outil_recherche">fr → kab</string>
     <string name="outil_relire">Proofread</string>
@@ -135,4 +136,12 @@
     <string name="graphie_b">Write with b</string>
     <string name="graphie_v">Write with v</string>
     <string name="graphie_detail">Some words are written abrid, others avrid. Pick the one you write, and every suggestion follows.</string>
+
+    <string name="tacfawit_titre">Tacfawit · Clipboard</string>
+    <string name="tacfawit_vide">Nothing copied yet.</string>
+    <string name="tacfawit_vider">Clear unpinned</string>
+    <string name="tacfawit_vider_tout">Clear clipboard history (Tacfawit)</string>
+    <string name="tacfawit_epingler">Pin</string>
+    <string name="tacfawit_desepingler">Unpin</string>
+    <string name="tacfawit_supprimer">Remove</string>
 </resources>

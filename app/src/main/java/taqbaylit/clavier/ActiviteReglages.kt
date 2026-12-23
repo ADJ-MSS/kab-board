@@ -124,6 +124,9 @@ class ActiviteReglages : Activity() {
         colonne.addView(bouton(getString(R.string.emoji_vider)) {
             EmojiRecents.vider(this)
         })
+        colonne.addView(bouton(getString(R.string.tacfawit_vider_tout)) {
+            Tacfawit.viderTout(this)
+        })
 
         // ---- contribution
         colonne.addView(espace(d))

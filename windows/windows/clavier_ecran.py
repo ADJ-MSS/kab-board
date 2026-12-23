@@ -13,7 +13,7 @@ import threading
 import tkinter as tk
 import tkinter.font as tkfont
 
-from disposition import FONCTIONS, KABYLES, RANGEES, SYMBOLES, Majuscules, couleur
+from disposition import FONCTIONS, KABYLES, SYMBOLES, Majuscules, couleur, rangees
 
 FOND, TOUCHE, TOUCHE_APPUI, FONCTION = "#E9ECEF", "#FFFFFF", "#D0D7DE", "#DDE2E7"
 TEXTE, DISCRET, VERT = "#1E1E1E", "#6B7280", "#00843F"
@@ -106,6 +106,12 @@ class ClavierEcran:
             w.bind("<ButtonPress-1>", self._prendre)
             w.bind("<B1-Motion>", self._glisser)
             w.bind("<ButtonRelease-1>", lambda _e: setattr(self, "_depart", None))
+        self.boutons_disposition = {}
+        for valeur, libelle in (("azerty", "AZERTY"), ("uiae", "UIAE")):
+            b = self._bouton(ligne, libelle,
+                             lambda v=valeur: self.noyau.changer_disposition(v))
+            b.pack(side="left", padx=2)
+            self.boutons_disposition[valeur] = b
         self.boutons_graphie = {}
         for valeur in ("b", "v"):
             b = self._bouton(ligne, f"Graphie {valeur}",
@@ -113,13 +119,24 @@ class ClavierEcran:
             b.pack(side="left", padx=2)
             self.boutons_graphie[valeur] = b
         self._bouton(ligne, "✕", self.noyau.basculer_clavier).pack(side="left", padx=(6, 0))
+        self.marquer_disposition(self.noyau.reglages.get("disposition", "azerty"))
         self.marquer_graphie(self.noyau.reglages["graphie"])
+
+    def marquer_disposition(self, valeur):
+        for v, b in self.boutons_disposition.items():
+            b.configure(fg=VERT if v == valeur else TEXTE,
+                        font=tkfont.Font(family="Segoe UI", size=10,
+                                         weight="bold" if v == valeur else "normal"))
+        if hasattr(self, "touches"):
+            self._dessiner()
 
     def marquer_graphie(self, valeur):
         for v, b in self.boutons_graphie.items():
             b.configure(fg=VERT if v == valeur else TEXTE,
                         font=tkfont.Font(family="Segoe UI", size=10,
                                          weight="bold" if v == valeur else "normal"))
+        if hasattr(self, "touches") and self.noyau.reglages.get("disposition") == "uiae":
+            self._dessiner()
 
     def _prendre(self, e):
         self._depart = (e.x_root - self.fen.winfo_rootx(), e.y_root - self.fen.winfo_rooty())
@@ -399,7 +416,10 @@ class ClavierEcran:
     def _dessiner(self):
         for enfant in self.touches.winfo_children():
             enfant.destroy()
-        for rangee in (SYMBOLES if self.symboles else RANGEES):
+        grille = (SYMBOLES if self.symboles
+                  else rangees(self.noyau.reglages.get("disposition", "azerty"),
+                               self.noyau.reglages.get("graphie", "v")))
+        for rangee in grille:
             ligne = tk.Frame(self.touches, bg=FOND)
             ligne.pack(fill="both", expand=True, pady=2)
             for touche in rangee:

@@ -44,6 +44,13 @@ class LesReglages(unittest.TestCase):
         self.ecrire_brut('{"graphie": "w"}')
         self.assertEqual(reglages.lire()["graphie"], "v")
 
+    def test_disposition_par_defaut_et_abimee(self):
+        self.assertEqual(reglages.lire()["disposition"], "azerty")
+        self.ecrire_brut('{"disposition": "dvorak"}')
+        self.assertEqual(reglages.lire()["disposition"], "azerty")
+        reglages.changer(disposition="uiae")
+        self.assertEqual(reglages.lire()["disposition"], "uiae")
+
     def test_les_tests_ne_touchent_pas_au_registre(self):
         self.assertFalse(reglages._partage_avec_word())
         self.assertIsNone(reglages.graphie_de_word())
