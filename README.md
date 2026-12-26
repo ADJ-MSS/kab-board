@@ -11,8 +11,8 @@ Clavier pour écrire le kabyle, sur Android, sur Linux et sur Windows, extension
 
 ## Version 0.3.6 (Android)
 
-- **Disposition UIAE**, pensée pour le kabyle : les voyelles à gauche, ḍ sous d, ṭ sous t. Un appui long sur la barre d'espace, puis « Taqbaylit · UIAE ». L'AZERTY kabyle reste la disposition de départ. Proposée par [tron90x](https://github.com/tron90x).
-- **Tacfawit, le copier-coller**, dans les outils : tout sélectionner, copier, couper, coller, et les dernières copies. Elles restent en mémoire, une heure au plus : rien n'est écrit sur le téléphone. D'après une idée de [tron90x](https://github.com/tron90x).
+- **Disposition UIAE**, pensée pour le kabyle : les voyelles à gauche, ḍ sous d, ṭ sous t. Un appui long sur la barre d'espace, puis « Taqbaylit · UIAE ». L'AZERTY kabyle reste la disposition de départ. Code de [tron90x](https://github.com/tron90x).
+- **Tacfawit, le copier-coller**, dans les outils : tout sélectionner, copier, couper, coller, et les dernières copies. Elles restent en mémoire, une heure au plus : rien n'est écrit sur le téléphone. Code de [tron90x](https://github.com/tron90x).
 
 ## Version 0.3
 
